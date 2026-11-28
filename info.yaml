@@ -1,56 +1,44 @@
-# Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "Robotics Hardware PWM & Quadrature Encoder Coprocessor"
+  author:       "Tu Nombre Completo"
+  discord:      ""
+  description:  "ASIC motion coprocessor with 8-bit PWM H-bridge driver and quadrature encoder decoder"
+  language:     "Verilog"
+  clock_hz:     10000000
 
-  # How many tiles your design occupies? A single tile is about 340x160 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+  tiles:        "1x1"
+  top_module:   "tt_um_robot_motion_ctrl"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "SPEED_BIT0"
+  ui[1]: "SPEED_BIT1"
+  ui[2]: "SPEED_BIT2"
+  ui[3]: "SPEED_BIT3"
+  ui[4]: "ENCODER_CH_A"
+  ui[5]: "ENCODER_CH_B"
+  ui[6]: "DIR_CMD"
+  ui[7]: "LOAD_STROBE"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "PWM_OUT"
+  uo[1]: "HBRIDGE_IN1"
+  uo[2]: "HBRIDGE_IN2"
+  uo[3]: "ENC_ACTUAL_DIR"
+  uo[4]: "MAX_SPEED_FLAG"
+  uo[5]: "UNUSED_0"
+  uo[6]: "UNUSED_1"
+  uo[7]: "UNUSED_2"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
-# Do not change!
-yaml_version: 6
+  uio[0]: "ENC_POS_0"
+  uio[1]: "ENC_POS_1"
+  uio[2]: "ENC_POS_2"
+  uio[3]: "ENC_POS_3"
+  uio[4]: "ENC_POS_4"
+  uio[5]: "ENC_POS_5"
+  uio[6]: "ENC_POS_6"
+  uio[7]: "ENC_POS_7"
