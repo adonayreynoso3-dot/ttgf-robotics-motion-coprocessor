@@ -42,3 +42,4 @@ pinout:
   uio[5]: "ENC_POS_5"
   uio[6]: "ENC_POS_6"
   uio[7]: "ENC_POS_7"
+yaml_version: 6
