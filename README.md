@@ -5,7 +5,7 @@
 [![Docs](https://github.com/adonayreynoso3-dot/ttgf-robotics-motion-coprocessor/actions/workflows/docs.yaml/badge.svg)](https://github.com/adonayreynoso3-dot/ttgf-robotics-motion-coprocessor/actions/workflows/docs.yaml)
 
 ## Overview
-A dedicated **ASIC Hardware Motion Coprocessor** designed in Verilog RTL and hardened to GDSII via the **Tiny Tapeout / OpenLane** flow on GlobalFoundries silicon (**Tiny Tapeout GF 26c Shuttle**) for the **IEEE Open Silicon Bootcamp 2026**.
+A dedicated **ASIC Hardware Motion Coprocessor** designed in Verilog RTL and hardened to GDSII via the **Tiny Tapeout / OpenLane** flow on GlobalFoundries silicon (**Tiny Tapeout GF 26c Shuttle**).
 
 The macro offloads real-time DC motor actuation and high-speed quadrature encoder decoding from a host microcontroller (ESP32, RP2040, or STM32), eliminating interrupt latency and PWM jitter in closed-loop robotics applications.
 
