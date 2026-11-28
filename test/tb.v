@@ -28,7 +28,7 @@ module tb ();
 `endif
 
   // Replace tt_um_example with your module name:
-  tt_um_robot_motion_ctrl (
+  tt_um_robot_motion_ctrl(
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
