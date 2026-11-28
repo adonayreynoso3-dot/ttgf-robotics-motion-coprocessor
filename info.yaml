@@ -1,6 +1,6 @@
 project:
   title:        "Robotics Hardware PWM & Quadrature Encoder Coprocessor"
-  author:       "Tu Nombre Completo"
+  author:       "Adonay Reynoso"
   discord:      ""
   description:  "ASIC motion coprocessor with 8-bit PWM H-bridge driver and quadrature encoder decoder"
   language:     "Verilog"
