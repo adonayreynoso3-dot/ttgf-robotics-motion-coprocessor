@@ -5,20 +5,30 @@
 [![Docs](https://github.com/adonayreynoso3-dot/ttgf-robotics-motion-coprocessor/actions/workflows/docs.yaml/badge.svg)](https://github.com/adonayreynoso3-dot/ttgf-robotics-motion-coprocessor/actions/workflows/docs.yaml)
 
 ## Overview
-A dedicated **ASIC Hardware Motion Coprocessor** designed in Verilog RTL and hardened to GDSII via the **Tiny Tapeout / OpenLane** flow on GlobalFoundries silicon for the **IEEE Open Silicon Bootcamp 2026**. 
+A dedicated **ASIC Hardware Motion Coprocessor** designed in Verilog RTL and hardened to GDSII via the **Tiny Tapeout / OpenLane** flow on GlobalFoundries silicon (**Tiny Tapeout GF 26c Shuttle**) for the **IEEE Open Silicon Bootcamp 2026**.
 
-The macro offloads real-time actuator control and high-speed quadrature encoder decoding from a host microcontroller (ESP32, RP2040, or STM32), eliminating software interrupt latency in closed-loop robotics applications.
+The macro offloads real-time DC motor actuation and high-speed quadrature encoder decoding from a host microcontroller (ESP32, RP2040, or STM32), eliminating interrupt latency and PWM jitter in closed-loop robotics applications.
 
-## Silicon Specifications
+---
+
+## Silicon & Shuttle Specifications
+* **Target Shuttle:** Tiny Tapeout GF 26c (GlobalFoundries)
 * **Top Module:** `tt_um_robot_motion_ctrl`
-* **Footprint:** 1x1 Tiny Tapeout Tile (~340 × 160 µm)
+* **Footprint:** 1×1 Tiny Tapeout Tile (~340 × 160 µm)
 * **System Clock:** 10 MHz (`100 ns` period)
-* **Verification:** Cocotb RTL + Gate-Level Simulation (`gl_test`) + Foundry DRC/LVS (`precheck`)
+* **Verification Signoff:**
+  * RTL Functional Simulation (`cocotb` + Questa/ModelSim)
+  * Gate-Level Simulation (`gl_test`)
+  * Foundry DRC/LVS & Precheck (`precheck` clean)
 
-## Internal Architecture
-1. **Latched Setpoint Register:** Captures a 4-bit target speed (`ui_in[3:0]`) and direction command (`ui_in[6]`) on the rising edge of `LOAD_STROBE` (`ui_in[7]`).
-2. **8-Bit Hardware PWM Generator:** Scales the 4-bit setpoint across a 256-step counter to drive a glitch-free PWM signal (`uo_out[0]`) and complementary H-bridge direction pins (`uo_out[1]`, `uo_out[2]`).
-3. **Quadrature Encoder Decoder:** Two-stage flip-flop synchronizer on Channels A and B (`ui_in[4]`, `ui_in[5]`) with rising-edge phase detection to update an 8-bit real-time position counter (`uio_out[7:0]`) and rotation flag (`uo_out[3]`).
+---
+
+## Hardware Architecture
+1. **Latched Setpoint Register:** Captures a 4-bit target speed (`ui_in[3:0]`) and direction command (`ui_in[6]`) on the rising edge of `LOAD_STROBE` (`ui_in[7]`), preventing combinational glitches during bus transitions.
+2. **8-Bit Hardware PWM Generator:** Scales the 4-bit setpoint (`0..15` $\rightarrow$ `0..255` via bit replication) across a free-running 8-bit counter to drive a glitch-free PWM signal (`uo_out[0]`) and complementary H-bridge direction pins (`uo_out[1]`, `uo_out[2]`).
+3. **Quadrature Encoder Decoder:** Two-stage flip-flop synchronizer on Channels A and B (`ui_in[4]`, `ui_in[5]`) to prevent metastability, coupled with rising-edge phase detection to update an 8-bit real-time position counter (`uio_out[7:0]`) and rotation flag (`uo_out[3]`).
+
+---
 
 ## Pinout Allocation
 
@@ -36,6 +46,19 @@ The macro offloads real-time actuator control and high-speed quadrature encoder 
 | `uo_out[4]` | Output | `MAX_SPEED_FLAG` | High when duty cycle is saturated (`15/15`) |
 | `uo_out[7:5]` | Output | `RESERVED` | Tied low (`3'b000`) |
 | `uio_out[7:0]` | Output | `ENC_POS[7:0]` | Real-time 8-bit quadrature encoder position counter |
+
+---
+
+## Silicon Bring-Up & Physical Validation (Post-Fabrication)
+*Status: Tapeout Submitted to Tiny Tapeout GF 26c Shuttle (Awaiting Packaged IC & Demo Carrier Board).*
+
+Once the fabricated silicon die and Tiny Tapeout carrier board arrive from the foundry, physical hardware validation will be documented here:
+- [ ] **Power-On & Clock Bring-Up:** Verify 10 MHz RP2040/RP2350 carrier clock injection and `rst_n` initialization.
+- [ ] **Oscilloscope PWM Characterization:** Capture `uo_out[0]` duty-cycle linearity across all 16 speed steps (`0%` to `100%`) and dead-time/complementarity on `uo_out[2:1]`.
+- [ ] **Closed-Loop Motor Testbench:** Interface the ASIC PMOD headers with a TB6612FNG H-bridge and a 12V DC gearmotor with quadrature encoder to benchmark hardware pulse counting vs. MCU interrupt latency.
+- [ ] **Die & PCB Photographs:** Upload bench setup photos and scope captures.
+
+---
 
 ## Interactive 3D Silicon Viewer
 Explore the synthesized standard cells and metal routing layers directly in your browser:  
