@@ -1,7 +1,3 @@
-/*
- * Copyright (c) 2026 Robotics Motion Coprocessor
- * SPDX-License-Identifier: Apache-2.0
- */
 
 `default_nettype none
 
@@ -10,7 +6,7 @@ module tt_um_robot_motion_ctrl (
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
     output wire [7:0] uio_out,  // IOs: Output path
-    output wire [7:0] uio_oe,   // IOs: Enable path (active high: 0=input, 1=output)
+    output wire [7:0] uio_oe,   // IOs: Enable path 
     input  wire       ena,      // always 1 when the design is powered, so you can ignore it
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
@@ -19,7 +15,7 @@ module tt_um_robot_motion_ctrl (
   // Configure uio pins as outputs to expose the 8-bit encoder position counter
   assign uio_oe  = 8'b11111111;
 
-  // --- INPUT MAPPING ---
+  // INPUT MAPPING 
   // ui_in[7:0]:
   // [7]   : Load/Latch new PWM duty cycle setpoint (active high)
   // [6]   : Motor direction command (1 = Forward, 0 = Reverse)
@@ -33,7 +29,7 @@ module tt_um_robot_motion_ctrl (
   wire       enc_a    = ui_in[4];
   wire [3:0] speed_in = ui_in[3:0];
 
-  // --- MODULE 1: LATCHED SETPOINT & DIRECTION ---
+  // MODULE 1
   reg [3:0] duty_target;
   reg       motor_dir;
 
@@ -47,7 +43,7 @@ module tt_um_robot_motion_ctrl (
     end
   end
 
-  // --- MODULE 2: 8-BIT HARDWARE PWM GENERATOR ---
+  // MODULE 2
   // Scales 4-bit target (0..15) across a 256-step period for smooth motor drive
   reg [7:0] pwm_counter;
   wire [7:0] duty_scaled = {duty_target, duty_target}; // Maps 0..15 to 0..255
@@ -61,7 +57,7 @@ module tt_um_robot_motion_ctrl (
     end
   end
 
-  // --- MODULE 3: QUADRATURE ENCODER DECODER (2-STAGE SYNC + EDGE DETECT) ---
+  // MODULE 3
   reg [1:0] enc_a_sync;
   reg [1:0] enc_b_sync;
   reg [7:0] enc_pos_count;
@@ -91,7 +87,7 @@ module tt_um_robot_motion_ctrl (
     end
   end
 
-  // --- OUTPUT MAPPING ---
+  //OUTPUT MAPPING 
   // Dedicated outputs (uo_out): H-Bridge control signals & status flags
   assign uo_out[0] = pwm_signal;                  // PWM output to H-Bridge ENA
   assign uo_out[1] = motor_dir;                   // H-Bridge IN1
