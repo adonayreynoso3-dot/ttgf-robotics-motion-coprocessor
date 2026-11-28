@@ -48,7 +48,22 @@ The macro offloads real-time DC motor actuation and high-speed quadrature encode
 | `uio_out[7:0]` | Output | `ENC_POS[7:0]` | Real-time 8-bit quadrature encoder position counter |
 
 ---
+## RTL Architecture & Functional Verification (Quartus & Questa)
 
+In addition to the automated `cocotb` and Gate-Level (`gl_test`) CI pipelines, the design was synthesized and verified locally using **Intel Quartus Prime 25.1** and **Questa/ModelSim** (`test/tb_robot_motion_ctrl.v`).
+
+### 1. Synthesized Gate & Register Schematic (Quartus RTL Viewer)
+Shows the physical hardware mapping: the 4-bit latched speed register (`duty_target`), two-stage quadrature synchronizers (`enc_a_sync`, `enc_b_sync`), reversible 8-bit position counter (`Add1`/`Add2` + `enc_pos_count`), and 8-bit PWM comparator (`Add0` + `LessThan0`).
+
+![Quartus RTL Viewer Schematic](docs/quartus_rtl_schematic.jpeg)
+
+### 2. Functional Waveform Simulation (Questa Wave @ 10 MHz)
+Demonstrates:
+* **50% Duty-Cycle PWM (`uo_out[0]`):** Glitch-free modulation over a 25.6 µs period (`256` clock cycles) with complementary H-Bridge direction signals (`uo_out[2:1]`).
+* **Quadrature Encoder Decoding (`uio_out[7:0]`):** Real-time hardware counting (`0 → 1 → 2 → 3 → 4 → 3 → 2`) and shaft direction detection (`uo_out[3]`).
+* **Max Speed Saturation (`uo_out[4]`):** Asserts `MAX_SPEED_FLAG` when target speed reaches `15/15`.
+
+![Questa Functional Simulation](docs/questa_wave_simulation.jpeg)
 ## Silicon Bring-Up & Physical Validation (Post-Fabrication)
 *Status: Tapeout Submitted to Tiny Tapeout GF 26c Shuttle (Awaiting Packaged IC & Demo Carrier Board).*
 
