@@ -34,7 +34,7 @@ The macro offloads real-time DC motor actuation and high-speed quadrature encode
 
 | Pin | Direction | Signal Name | Description |
 | :--- | :---: | :--- | :--- |
-| `ui_in[3:0]` | Input | `SPEED_BIT[3:0]` | 4-bit PWM duty cycle target (`0` to `15`) |
+| `ui_in[3:0]` | Input | `SPEED_BIT[3:0]` | 4-bit PWM duty cycle target ( `0` to `15` ) |
 | `ui_in[4]` | Input | `ENCODER_CH_A` | Quadrature encoder phase A |
 | `ui_in[5]` | Input | `ENCODER_CH_B` | Quadrature encoder phase B |
 | `ui_in[6]` | Input | `DIR_CMD` | Target motor direction (`1`: Forward, `0`: Reverse) |
